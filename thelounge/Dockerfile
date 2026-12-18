@@ -15,7 +15,7 @@ RUN \
     && apk add --no-cache \
         icu-data-full=78.1-r0 \
         nginx=1.30.8-r2 \
-        nodejs=24.22.3-r0 \
+        nodejs=24.24.0-r0 \
         yarn=1.22.22-r1 \
     \
     && yarn global add \
