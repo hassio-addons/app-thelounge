@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -7,15 +7,15 @@ ARG THE_LOUNGE_VERSION="v4.5.2"
 # hadolint ignore=DL3003
 RUN \
     apk add --no-cache --virtual .build-dependencies \
-        g++=15.2.0-r5 \
-        git=2.54.1-r0 \
+        g++=15.2.0-r9 \
+        git=2.56.1-r0 \
         make=4.4.1-r4 \
         python3=3.14.11-r0 \
     \
     && apk add --no-cache \
-        icu-data-full=78.1-r0 \
+        icu-data-full=78.3-r0 \
         nginx=1.30.9-r0 \
-        nodejs=24.24.0-r0 \
+        nodejs=26.15.1-r0 \
         yarn=1.22.22-r1 \
     \
     && yarn global add \
