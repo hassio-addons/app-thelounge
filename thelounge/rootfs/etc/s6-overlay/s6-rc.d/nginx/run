@@ -2,12 +2,12 @@
 # shellcheck shell=bash
 # ==============================================================================
 # Home Assistant Community App: The Lounge
-# Runs the Nginx daemon
+# Runs the NGINX daemon
 # ==============================================================================
 
 # Wait for thelounge to become available
 bashio::net.wait_for 15100
 
-bashio::log.info "Starting NGinx..."
+bashio::log.info "Starting NGINX..."
 
 exec nginx
