@@ -17,7 +17,7 @@
       "@fastify/busboy": "3.2.7",
       "express": "4.22.3",
       "irc-framework": "https://codeload.github.com/kiwiirc/irc-framework/tar.gz/9578e59a1056499e4a03a0f0fd2c260e9aadc541",
-      "linkify-it": "5.0.2",
+      "linkify-it": "5.0.5",
       "lodash": "4.18.1",
       "node-forge": "1.7.0",
       "semver": "7.8.6",
