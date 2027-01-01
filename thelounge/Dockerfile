@@ -22,6 +22,10 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # overridden in package.json with the archive of the same commit. That is only
 # for this version of The Lounge: check the commit when updating it.
 #
+# The other overrides there replace dependencies with known vulnerabilities that
+# The Lounge pins. They are for this version only too. The one of "file-type" is
+# missing on purpose: The Lounge can not find its uploads with a patched version.
+#
 # Themes are installed with a copy of Yarn that The Lounge brings along itself.
 RUN \
     apk add --no-cache --virtual .build-dependencies \
