@@ -3,6 +3,10 @@
   "extends": ["helpers:pinGitHubActionDigests"],
   "rebaseWhen": "behind-base-branch",
   "dependencyDashboard": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
   "labels": ["dependencies"],
   "commitMessagePrefix": "⬆️",
   "commitMessageTopic": "{{depName}}",
@@ -26,15 +30,6 @@
       "versioningTemplate": "loose",
       "datasourceTemplate": "repology",
       "depNameTemplate": "alpine_3_25/{{package}}"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["//Dockerfile$/"],
-      "matchStrings": [
-        "ARG THE_LOUNGE_VERSION=[\"']?(?<currentValue>.+?)[\"']?\\s+"
-      ],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "thelounge/thelounge"
     }
   ],
   "packageRules": [
@@ -53,8 +48,8 @@
       "automerge": true
     },
     {
-      "matchDatasources": ["github-releases"],
-      "matchDepNames": ["thelounge/thelounge"],
+      "matchDatasources": ["npm"],
+      "matchDepNames": ["thelounge"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
     },

@@ -7,7 +7,7 @@
 declare users
 declare user_found
 
-readonly thelounge_defaults=/usr/local/share/.config/yarn/global/node_modules/thelounge/dist/defaults/config.js
+readonly thelounge_defaults=/opt/node_modules/thelounge/dist/defaults/config.js
 
 export THELOUNGE_HOME=/data/thelounge
 

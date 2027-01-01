@@ -2,36 +2,51 @@ ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.1.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
+# Copy The Lounge package.json, with its lock file and the npm settings
+COPY package.json package-lock.json .npmrc /opt/
+
+# Set workdir
+WORKDIR /opt
+
+# Set shell
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
 # Install packages
-ARG THE_LOUNGE_VERSION="v4.5.2"
-# hadolint ignore=DL3003
+#
+# The lock file decides what gets installed, and "npm audit signatures" fails
+# the build when a registry signature or attestation does not check out. Install
+# scripts have to be listed in "allowScripts" in package.json.
+#
+# The Lounge asks for its IRC library from Git, for which npm would install all
+# development dependencies of that library, outside of our lock file. So it is
+# overridden in package.json with the archive of the same commit. That is only
+# for this version of The Lounge: check the commit when updating it.
+#
+# Themes are installed with a copy of Yarn that The Lounge brings along itself.
 RUN \
     apk add --no-cache --virtual .build-dependencies \
-        g++=15.2.0-r9 \
-        git=2.56.1-r0 \
-        make=4.4.1-r4 \
-        python3=3.14.11-r0 \
+        npm=12.2.3-r0 \
     \
     && apk add --no-cache \
         icu-data-full=78.3-r0 \
         nginx=1.30.9-r0 \
         nodejs=26.15.1-r0 \
-        yarn=1.22.22-r1 \
     \
-    && yarn global add \
-        modclean@3.0.0-beta.1 \
-        "thelounge@${THE_LOUNGE_VERSION#v}" \
+    && npm ci \
+        --no-audit \
+        --no-fund \
+        --no-update-notifier \
+        --omit=dev \
+        --strict-allow-scripts \
+    && npm audit signatures \
+    && ln -s /opt/node_modules/.bin/thelounge /usr/local/bin/thelounge \
     \
-    && modclean \
-        --path /usr/local/share/.config/yarn/global \
-        --no-progress \
-        --keep-empty \
-        --run \
-    \
-    && yarn global remove modclean \
-    && yarn cache clean \
+    && npm cache clean --force \
     && apk del --no-cache --purge .build-dependencies \
-    && rm -fr /tmp/*
+    && rm -fr \
+        /opt/.npmrc \
+        /root/.npm \
+        /tmp/*
 
 # Copy root filesystem
 COPY rootfs /
