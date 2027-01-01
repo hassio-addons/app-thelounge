@@ -1,0 +1,20 @@
+{
+  "private": true,
+  "name": "app-thelounge",
+  "description": "A self-hosted web IRC client",
+  "homepage": "https://frenck.dev/home-assistant-apps",
+  "repository": "https://github.com/hassio-addons/app-thelounge",
+  "license": "MIT",
+  "dependencies": {
+    "thelounge": "4.5.2"
+  },
+  "allowScripts": {
+    "core-js": false,
+    "yarn": false
+  },
+  "overrides": {
+    "thelounge@4.5.2": {
+      "irc-framework": "https://codeload.github.com/kiwiirc/irc-framework/tar.gz/9578e59a1056499e4a03a0f0fd2c260e9aadc541"
+    }
+  }
+}
