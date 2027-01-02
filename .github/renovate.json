@@ -54,6 +54,13 @@
       "automerge": true
     },
     {
+      "description": "Overrides patch packages that The Lounge can't update yet, a new major can break them",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["overrides"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "matchManagers": ["pip_requirements"],
       "addLabels": ["python"]
     },
