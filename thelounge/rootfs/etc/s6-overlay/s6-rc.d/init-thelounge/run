@@ -34,8 +34,7 @@ fi
 
 users=$(bashio::config "users")
 
-for user in $users
-do
+for user in $users; do
     if ! bashio::fs.file_exists "/data/thelounge/users/${user}.json"; then
         bashio::log.info "Creating user ${user} with default password.."
         cp /etc/thelounge/users/hassio.json "/data/thelounge/users/${user}.json"
@@ -43,14 +42,12 @@ do
 done
 
 # Delete removed users
-for file in /data/thelounge/users/*.json
-do
+for file in /data/thelounge/users/*.json; do
     # Guard against the glob not matching anything
     bashio::fs.file_exists "${file}" || continue
 
     user_found=false
-    for user in $users
-    do
+    for user in $users; do
         if [ "$(basename "${file}" .json)" == "${user}" ]; then
             user_found=true
             break
@@ -62,7 +59,6 @@ do
     fi
 done
 
-for theme in $(bashio::config "themes")
-do
+for theme in $(bashio::config "themes"); do
     /usr/local/bin/thelounge install "${theme}"
 done
